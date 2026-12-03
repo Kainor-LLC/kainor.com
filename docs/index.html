@@ -131,6 +131,12 @@
     .hero-main{padding:64px 0 48px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* Phones: the name above, the links in a row under it, not a column beside it. */
+  @media (max-width:640px){
+    .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+    .topbar nav a{font-size:11.5px;letter-spacing:.1em;margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -206,7 +212,7 @@
         <div class="prin">
           <span class="mono-label">01 · Delegated first</span>
           <h3>The tools act as you</h3>
-          <p>Requests run as the administrator who signed in, or as an identity you create in your own Azure and can revoke. The one exception is opt-in: Instant alerts reads your logs as an app with read-only permissions that your organization approves and can remove. No shared secrets anywhere.</p>
+          <p>Requests run as the administrator who signed in, or as an identity you create in your own Azure and can revoke. Where a product offers a service we run, it is opt-in, it reads only, and your organization approves it and can remove it. No shared secrets anywhere.</p>
         </div>
         <div class="prin">
           <span class="mono-label">02 · Your controls rule</span>
@@ -216,12 +222,12 @@
         <div class="prin">
           <span class="mono-label">03 · Nothing you did not ask for</span>
           <h3>No telemetry, no analytics</h3>
-          <p>Nothing phones home. Credentials travel from Microsoft to your device and nowhere else, and the one hosted service, Instant alerts, is off until an organization opts in.</p>
+          <p>Our tools send us nothing: no analytics, no crash reports, no usage counts. What they read stays between Microsoft and your device, and any service of ours stays off until an organization turns it on.</p>
         </div>
         <div class="prin">
           <span class="mono-label">04 · Source published</span>
           <h3>Read it before you trust it</h3>
-          <p>The source is public on GitHub for security review, including by commercial organizations. Every permission a tool asks for is documented, each with a reason attached.</p>
+          <p>The source we write is public on GitHub for security review, including by commercial organizations. Every permission a tool asks for is documented, each with a reason attached.</p>
         </div>
       </div>
     </div>

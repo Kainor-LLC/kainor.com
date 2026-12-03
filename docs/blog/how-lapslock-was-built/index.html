@@ -89,6 +89,12 @@
   .foot-inner a:hover{color:#fff}
   .foot-links a{margin-left:22px}
   @media (max-width:640px){ .foot-links a{margin:0 22px 0 0} }
+  /* Phones: the name above, the links in a row under it, not a column beside it. */
+  @media (max-width:640px){
+    .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+    .topbar nav a{font-size:11.5px;letter-spacing:.1em;margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -99,7 +105,7 @@
       <a class="brand" href="/"><span class="k">Kainor</span><span class="llc">LLC</span></a>
       <nav>
         <a href="/">Home</a>
-        <a href="/how-it-works/">How it works</a>
+        <a href="https://tenantkeep.app/">TenantKeep</a>
         <a href="/blog/" aria-current="page">Blog</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -371,7 +377,7 @@
       <li>macOS reveal the day Microsoft ships an API. The steps to enable it are in one file.</li>
     </ul>
 
-    <p class="endnote">LAPSlock is on the <a href="https://apps.apple.com/us/app/lapslock/id6806470554">App Store</a>, and the client source is published for review on <a href="https://github.com/Kainor-LLC/LAPSlock">GitHub</a> under a source-available licence. The <a href="/how-it-works/">how it works</a> page is the plain-language version of this post, including the permissions table. Corrections and findings to <a href="mailto:connor@kainor.com">connor@kainor.com</a>; the <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/SECURITY.md">security policy</a> explains how to report a vulnerability. Kainor LLC is not affiliated with, endorsed by, or sponsored by Microsoft Corporation.</p>
+    <p class="endnote">LAPSlock is on the <a href="https://apps.apple.com/us/app/lapslock/id6806470554">App Store</a>, and the client source is published for review on <a href="https://github.com/Kainor-LLC/LAPSlock">GitHub</a> under a source-available licence. The <a href="https://tenantkeep.app/on-call/how-it-works/">how it works</a> page is the plain-language version of this post, including the permissions table. Corrections and findings to <a href="mailto:connor@kainor.com">connor@kainor.com</a>; the <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/SECURITY.md">security policy</a> explains how to report a vulnerability. Kainor LLC is not affiliated with, endorsed by, or sponsored by Microsoft Corporation.</p>
 
   </div>
 </main>
@@ -379,9 +385,9 @@
 <footer>
   <div class="wrap">
     <div class="foot-inner">
-      <span>© 2026 Kainor LLC · Spring Hill, Kansas · LAPSlock&trade; is a trademark of Kainor LLC.</span>
+      <span>© 2026 Kainor LLC · Spring Hill, Kansas · TenantKeep&trade; and LAPSlock&trade; are trademarks of Kainor LLC.</span>
       <span class="foot-links">
-        <a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:connor@kainor.com">Contact</a>
+        <a href="/">Home</a><a href="https://tenantkeep.app/">TenantKeep</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:connor@kainor.com">Contact</a>
       </span>
     </div>
   </div>

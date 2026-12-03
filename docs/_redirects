@@ -1,8 +1,18 @@
-# On-Call's product pages live on tenantkeep.app. These addresses are in the App Store listing,
-# in shipped builds and in other people's bookmarks, so they keep answering.
+# kainor.com is the company. TenantKeep On-Call's pages live on tenantkeep.app, and its
+# contracts and specifications in its repository. These addresses are in the App Store
+# listing, in shipped builds and in other people's bookmarks, so they keep answering.
 /how-it-works https://tenantkeep.app/on-call/how-it-works/ 301
 /how-it-works/* https://tenantkeep.app/on-call/how-it-works/ 301
 /pricing https://tenantkeep.app/on-call/pricing/ 301
 /pricing/* https://tenantkeep.app/on-call/pricing/ 301
 /glossary https://tenantkeep.app/on-call/glossary/ 301
 /glossary/* https://tenantkeep.app/on-call/glossary/ 301
+/BUILD-SPEC.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/BUILD-SPEC.md 301
+/ENTITLEMENT-API.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/ENTITLEMENT-API.md 301
+/INSTANT-ALERTS.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/INSTANT-ALERTS.md 301
+/MANAGED-CONFIG.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/MANAGED-CONFIG.md 301
+/NETWORK-TRANSPARENCY.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/NETWORK-TRANSPARENCY.md 301
+/RELAY-API.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/RELAY-API.md 301
+/SECURITY-ONE-PAGER.md https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/SECURITY-ONE-PAGER.md 301
+/instant-alerts https://tenantkeep.app/on-call/ 301
+/instant-alerts/ https://tenantkeep.app/on-call/ 301

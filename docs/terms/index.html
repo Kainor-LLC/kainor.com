@@ -68,6 +68,12 @@
   .foot-inner a:hover{color:#fff}
   .foot-links a{margin-left:22px}
   @media (max-width:640px){ .foot-links a{margin:0 22px 0 0} }
+  /* Phones: the name above, the links in a row under it, not a column beside it. */
+  @media (max-width:640px){
+    .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+    .topbar nav a{font-size:11.5px;letter-spacing:.1em;margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -78,7 +84,7 @@
       <a class="brand" href="/"><span class="k">Kainor</span><span class="llc">LLC</span></a>
       <nav>
         <a href="/">Home</a>
-        <a href="/how-it-works/">How it works</a>
+        <a href="https://tenantkeep.app/">TenantKeep</a>
         <a href="/blog/">Blog</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -230,7 +236,7 @@
     <div class="foot-inner">
       <span>© 2026 Kainor LLC · Spring Hill, Kansas · TenantKeep&trade; and LAPSlock&trade; are trademarks of Kainor LLC.</span>
       <span class="foot-links">
-        <a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:connor@kainor.com">Contact</a>
+        <a href="/">Home</a><a href="https://tenantkeep.app/">TenantKeep</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:connor@kainor.com">Contact</a>
       </span>
     </div>
   </div>
