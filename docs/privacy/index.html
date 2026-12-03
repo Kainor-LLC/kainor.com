@@ -93,7 +93,7 @@
     <div class="head-main">
       <span class="eyebrow">TenantKeep On-Call</span>
       <h1 class="display">Privacy Policy</h1>
-      <p class="updated">Effective 24 November 2026</p>
+      <p class="updated">Effective 3 December 2026</p>
     </div>
   </div>
 </header>
@@ -155,8 +155,11 @@
         <td>Cleared when you sign out, switch accounts or organizations, or close the app</td>
       </tr>
       <tr>
-        <td>The shift log: device actions you requested from the app (time, device name, action,
-        outcome, Microsoft's request id), only once you turn device actions on</td>
+        <td>The shift log: every change you requested from the app, such as a device action, a
+        user action or a group change (time, what was changed, action, outcome, Microsoft's request
+        id). What was changed is named, so the log can hold device names, people's names and
+        sign-in addresses, and group names. Nothing is written to it until you turn a kind of
+        change on</td>
         <td>A file in the app's own container, protected until the device is first unlocked, never
         synced to iCloud, never sent anywhere</td>
         <td>The newest 500 entries, until you clear it in Settings or delete the app</td>
@@ -199,6 +202,22 @@
         an address</td>
         <td>Standard iOS app preferences</td>
         <td>The newest 500 per kind, per organization</td>
+      </tr>
+      <tr>
+        <td>For each organization the background check reads, how many checks in a row could not
+        reach Microsoft, so it can tell you when it keeps failing</td>
+        <td>Standard iOS app preferences</td>
+        <td>Until a check of that organization gets through or is paused, or you delete the app</td>
+      </tr>
+      <tr>
+        <td>That Microsoft ended a sign-in on this phone, if it did, and which of three answers it
+        gave (the sign-in ended, the account is disabled, the account no longer exists), and whether
+        the app has acted on it, so the next sign-in asks for your credentials. Never who, which
+        organization, or when</td>
+        <td>Standard iOS app preferences</td>
+        <td>The answer until you next sign in; that it was acted on until you sign out, so the first
+        sign-in to each other part of TenantKeep after it asks for your credentials too; or until you
+        delete the app. An organization's wipe leaves both</td>
       </tr>
       <tr>
         <td>Your settings (appearance, whether device actions are enabled)</td>
@@ -264,6 +283,8 @@
       <li>Endpoint templates, such as <code>/directory/deviceLocalCredentials/{entraDeviceId}</code>,
       with real identifiers never substituted in</li>
       <li>App version, iOS version, and device model</li>
+      <li>The name of any managed configuration setting your organization's two Intune policies set
+      differently, without either value</li>
       <li>Your Microsoft tenant ID, only if you switch that option on</li>
     </ul>
     <p>It cannot contain a password, a recovery key, a username, a device name, or any response from
@@ -298,7 +319,7 @@
     you tap Activate, then roughly once a month, and never in response to anything you look up or
     reveal. The full request and response format, what our server keeps, and how to check all of it
     with a proxy are published in the
-    <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/ENTITLEMENT-API.md">entitlement API contract</a>.</p>
+    <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/ENTITLEMENT-API.md">entitlement API contract</a>.</p>
     <p><strong>Instant alerts (Pro, off by default).</strong> If an administrator turns them on, the phone
     contacts <code>kainor-watch-prod-func.azurewebsites.net</code> to register, to check in about once a
     day, and to stop. Those requests carry the phone's Apple push token, its public encryption key, the
@@ -307,8 +328,8 @@
     Microsoft Graph as "TenantKeep Watch", with your organization's approval, and sends each alert,
     encrypted for your phone, through <code>kainor-relay-prod-func.azurewebsites.net</code> to Apple.
     The relay cannot read an alert and keeps nothing; the formats are published in the
-    <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/INSTANT-ALERTS.md">Instant alerts contract</a>
-    and the <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/RELAY-API.md">relay contract</a>,
+    <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/INSTANT-ALERTS.md">Instant alerts contract</a>
+    and the <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/RELAY-API.md">relay contract</a>,
     and the source of both services is in the same repository.</p>
     <p><strong>Microsoft's Intune App SDK.</strong> TenantKeep On-Call includes Microsoft's Intune App SDK,
     so that an organization can protect the app with an Intune app protection policy. It is Microsoft's
@@ -345,16 +366,20 @@
     it at any time in Entra ID, Enterprise applications. Nothing is read before approval, and nothing is
     read after removal.</p>
     <p><strong>What our service reads.</strong> Read-only access, granted by your organization's approval,
-    to exactly this: sign-in log entries for the break-glass accounts your administrator names, and no one
-    else's; directory audit entries about Conditional Access policies; and security incidents in Microsoft
-    Defender XDR. It cannot change anything in your organization. It cannot read local administrator
+    to exactly this: sign-in log entries, interactive and non-interactive, for the break-glass accounts your administrator names, and no one
+    else's; directory audit entries about Conditional Access policies; security incidents in Microsoft
+    Defender XDR; and, when a phone registers, your organization's name, the registering administrator's
+    active roles, and the directory entries of the break-glass accounts named, to find their object IDs.
+    It cannot change anything in your organization. It cannot read local administrator
     passwords, BitLocker recovery keys, mail, files or messages: those permissions are never requested.
     The full permission list is in the
-    <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/INSTANT-ALERTS.md">Instant alerts contract</a>.</p>
+    <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/INSTANT-ALERTS.md">Instant alerts contract</a>.</p>
     <p><strong>What our service keeps.</strong> For your organization: your tenant ID and name, whether the
     approval is in place, the Microsoft object IDs of the break-glass accounts you named, and, for each
     kind of alert, the time and identifiers of the last events already seen, so nothing is announced
-    twice. For a security incident its severity is kept beside its identifier, so that a raised severity
+    twice, with interactive and non-interactive sign-ins kept apart. For a break-glass account whose non-interactive sign-ins
+    alerted in the last hour, the time of that alert beside the account's object ID, because those alert at most once an hour
+    for each account; it is dropped at the first check after the hour is up, or at once when that account is no longer named. For a security incident its severity is kept beside its identifier, so that a raised severity
     can be announced. For each registered phone: its Apple push token, which of Apple's two push services
     that token belongs to, its public encryption key, and when it last checked in. It does not keep who
     registered a phone: the administrator's sign-in is checked when the phone registers, and nothing from
@@ -367,16 +392,21 @@
     service at that moment, it is deleted when Apple reports its push token as no longer valid, or after
     the 30 days. When your organization removes TenantKeep Watch from Entra ID, everything held for your
     organization is deleted within two days: the service waits until Entra ID has reported the removal
-    for a full day, so that a passing error deletes nothing, and then deletes at its next daily cleanup.</p>
+    for a full day, so that a passing error deletes nothing, and then deletes at its next daily cleanup.
+    When your organization has no registered phones left, everything held for it is deleted at the next
+    daily cleanup.</p>
     <p><strong>What an alert contains.</strong> The kind of event and your organization's name, for example
     "Contoso: break-glass sign-in". Each alert is encrypted on our service for one phone, to a key that
     phone made in its own Secure Enclave, and passed to Apple for delivery. Apple sees only the phone's
     push token and the encrypted alert. When the administrator taps it, the app reads the details itself,
     from Microsoft, as that administrator, exactly as it does today.</p>
     <p><strong>What we can and cannot see.</strong> Our service necessarily knows that an alert of a given
-    kind happened in your organization at a given time, because it creates the alert; it does not keep
-    that fact after the alert is sent. Its logs record counts, durations and the kind of answer Apple or
-    Microsoft gave, never a tenant ID, a push token, an object ID, or anything from your logs.</p>
+    kind happened in your organization at a given time, because it creates the alert. Of that it keeps
+    only what is listed above: the time and identifiers of the last event of each kind, so nothing is
+    announced twice. For break-glass sign-ins that is the time of the last one. Its logs record counts,
+    durations and the kind of answer Apple or Microsoft gave, never a tenant ID, a push token, an object
+    ID, or anything from your logs. Each minute's log line has its time, so with very few organizations a
+    line that counts an alert shows when one was sent.</p>
     <p><strong>Where, and who else.</strong> The service runs in Microsoft Azure, in the Central US region.
     Microsoft (Azure hosts it; Microsoft Graph is where it reads) and Apple (Apple Push Notification
     service delivers the encrypted alert) receive nothing from us beyond what is described here.</p>
@@ -393,7 +423,9 @@
     personal information a company holds about you. Kainor LLC holds no personal information about
     TenantKeep On-Call users, except, for a phone registered for Instant alerts, the phone's push token
     and public encryption key, held under the organization's tenant ID. Turning Instant alerts off on the
-    phone deletes them, and you can email us to have them deleted. If you email us and we are holding
+    phone deletes them, except a registration an earlier version of the app made while working in a customer's
+    organization, which the service deletes 30 days after the phone last checked in for that customer. You can
+    also email us to have them deleted. If you email us and we are holding
     something we have not described here, we will tell you and delete it.</p>
     <p>For your organization's data in Microsoft Entra ID and Intune, those requests go to your own IT
     department or to Microsoft, since that is where the data lives.</p>
